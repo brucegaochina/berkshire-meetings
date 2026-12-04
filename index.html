@@ -51,6 +51,21 @@
 <header>
   <h1>巴菲特与芒格：三十余年股东大会的<br>理念变化、始终坚守、重大错误与成功之作</h1>
   <p class="sub">基于 1994–2026 年伯克希尔股东大会英文逐字稿（另参考 1985–1993 年的会议笔记）整理 · 生成于 2026 年 12 月</p>
+<p class="views" id="views" hidden>本报告已被浏览 <strong id="view-count">…</strong> 次</p>
+<style>.views{color:var(--muted);font-size:14px;margin:-12px 0 20px}.views strong{color:var(--accent)}</style>
+<script>
+(function () {
+  var action = location.protocol === "file:" ? "get" : "hit";
+  fetch("https://abacus.jasoncameron.dev/" + action + "/brucegaochina-berkshire-meetings/index")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (d) {
+      if (typeof d.value !== "number") return;
+      document.getElementById("view-count").textContent = d.value.toLocaleString("zh-CN");
+      document.getElementById("views").hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>
 </header>
 
 <nav>

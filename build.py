@@ -35,6 +35,27 @@ p{margin:0 0 12px} blockquote{margin:10px 0;padding:6px 14px;border-left:3px sol
 """
 
 
+COUNTER_URL = "https://abacus.jasoncameron.dev"
+COUNTER_KEY = "brucegaochina-berkshire-meetings/index"
+
+# Opening the file locally only reads the count, so local previews don't inflate it.
+VIEW_COUNTER = f"""<p class="views" id="views" hidden>本报告已被浏览 <strong id="view-count">…</strong> 次</p>
+<style>.views{{color:var(--muted);font-size:14px;margin:-12px 0 20px}}.views strong{{color:var(--accent)}}</style>
+<script>
+(function () {{
+  var action = location.protocol === "file:" ? "get" : "hit";
+  fetch("{COUNTER_URL}/" + action + "/{COUNTER_KEY}")
+    .then(function (r) {{ return r.ok ? r.json() : Promise.reject(r.status); }})
+    .then(function (d) {{
+      if (typeof d.value !== "number") return;
+      document.getElementById("view-count").textContent = d.value.toLocaleString("zh-CN");
+      document.getElementById("views").hidden = false;
+    }})
+    .catch(function () {{}});
+}})();
+</script>"""
+
+
 def inline(text):
     text = html.escape(text, quote=False)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
@@ -139,6 +160,7 @@ def build():
         "资料文件夹：BRK_Annual_Meetings_EN（同目录下各年份的 .md 文件）",
         '源代码与原文：<a href="https://github.com/brucegaochina/berkshire-meetings">github.com/brucegaochina/berkshire-meetings</a>',
     )
+    report = report.replace("</header>", VIEW_COUNTER + "\n</header>", 1)
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(report)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     print(f"built {len(years)} transcript pages + index.html")
